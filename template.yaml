@@ -7,7 +7,7 @@ Description: >
 
 Globals:
   Function:
-    Timeout: 60
+    Timeout: 30  # Reduced from 60s - adjust based on actual needs
     MemorySize: 128
     LoggingConfig:
       LogFormat: JSON
@@ -17,9 +17,9 @@ Resources:
     Properties:
       CodeUri: win_counts/
       Handler: app.lambda_handler
-      Runtime: python3.9
+      Runtime: python3.12  # Upgraded from 3.9 for better performance
       Architectures:
-        - x86_64
+        - arm64  # Changed from x86_64 - saves ~20% on compute costs
       Policies:
         - S3ReadPolicy:
             BucketName: buckerforsimrank
